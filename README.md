@@ -127,6 +127,8 @@ python3 test/overall_test.py    # 两部分一起评测，并保存 .overall_res
 - 逗号后的数字代表访问的内存大小（byte记），如 1，2，4，8，我们保证大小小于等于 8。
 - 最后一个数字代表的是与这行操作相关的寄存器，这个数字为 -1 时代表立即数，比如 `C[0] = 0`。这个信息其实不影响你 Part A 的实现。
 
+**Part A 跨块访问的评测约定：** 逗号后的 `size` 仍需按 trace 格式读取，但不用于决定本条记录访问哪些缓存块。与 `csim-ref` 一致，每条 `L` 或 `S` 只模拟对**起始地址所在缓存块**的一次访问，并照常统计命中、缺失和替换。即使 `size` 跨越块边界（例如块大小为 16 字节时的 `L 0x0e,4 0`），也不拆成多次访问，不访问或更新后续块。
+
 **这一部分你需要做的是补全 `csim.c` 文件**，使其能够正确地模拟一个具有 LRU 替换策略，Write-Back + Write-allocate 的 cache 的行为，计算 cache 的命中次数（hits）、缺失次数（misses）、替换次数（evictions）。
 
 其中 evictions 是指当前 cache miss，且当前的 cache 已满，我们需要做一次 LRU 策略的替换，如果此时 cache 未满，只要存入 cache 即可，就不会导致 evictions 增加。
